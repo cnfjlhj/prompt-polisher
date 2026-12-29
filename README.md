@@ -1,36 +1,27 @@
 # prompt-polisher
 
-[中文] | [English](README.en.md)
+中文 · [English](README.en.md)
 
-这是一个从 [`ai-collab-playbook`](https://github.com/cnfjlhj/ai-collab-playbook) 里拆出来的独立 prompt 整理仓，聚焦一件事：
-**把语音转写、碎碎念和粗糙任务说明，整理成更适合执行的结构化 prompt。**
+一段口述里，最要紧的要求有时藏在最后那句“等一下”里。这个 skill 把语音转写和零散笔记整理成可以交给另一个助手执行的提示词。
 
-它不是“万能提示词生成器”；它更适合那些原始输入确实很乱、需要先清洗和补齐关键信息的场景。
+## 举个例子
 
-## 仓库内容
+**口述**
 
-- [`SKILL.md`](SKILL.md)：主 workflow
-- [`reference.md`](reference.md)：Anthropic / Claude 4.x 提示工程参考
-- [`examples.md`](examples.md)：从脏输入到成品 prompt 的示例
+> 把这几篇论文看一下，写个综述吧……等一下，先别写。明天组会我想知道它们的实验到底能不能放在一起比，给我一张表就行。
 
-## 适用场景
+**整理后的提示词**
 
-- 原始输入来自语音转写或临时口述
-- 用户需求里夹着大量 filler words、自我修正和缺口
-- 想先把 prompt 打磨清楚，再交给模型执行
+> 为明天组会做一张实验对照表。每篇论文一行，列出任务、评测指标、计算预算和对应的表号或页码。最后一列写明哪些结果能直接比较，哪些条件对不上。原文没写的地方标“未报告”。这次只交表格。
 
-## 推荐阅读顺序
+“先别写”要留下。“计算预算”和“表号”是整理时提出的建议，得让口述的人看一眼再定。这就是 [SKILL.md](SKILL.md) 把预览和执行分开的原因。
 
-1. 先看 [`SKILL.md`](SKILL.md)
-2. 再看 [`examples.md`](examples.md)
-3. 最后用 [`reference.md`](reference.md) 理解背后的设计原则
+## 怎么用
 
-## 注意事项
+把原始记录连同下面这句话交给加载了这个 skill 的助手。
 
-- 它目前明显更偏 Claude 4.x / Opus 4.5 / Sonnet 4.5 这类工作流
-- 好 prompt 的前提仍然是目标和边界足够清楚
-- 预览和确认这一步本身就是 workflow 的一部分，不建议跳过
+> 帮我整理成一段能直接复制的提示词。把你补的假设单独列出来，有关键信息缺失就一次问完。先给我看，暂时别执行。
 
-## 关联主仓
+短任务用几句话就够了。遇到材料多、边界复杂的任务，可以参考 [完整示例](examples.md) 里的分段写法。[设计笔记](reference.md) 里的模型建议针对 Claude 4.x，尤其是 Opus 4.5 和 Sonnet 4.5。
 
-- 主仓首页：<https://github.com/cnfjlhj/ai-collab-playbook>
+这份工作流最早收录在 [ai-collab-playbook](https://github.com/cnfjlhj/ai-collab-playbook)。
